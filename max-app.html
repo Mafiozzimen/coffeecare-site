@@ -77,6 +77,22 @@
   .prob .arrow{margin-left:auto;color:var(--muted);font-size:16px;transition:.2s}
   .prob.sel .arrow{color:var(--copper2);transform:translateX(2px)}
 
+  .sug{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:var(--panel2);border:1px solid var(--line);border-radius:13px;overflow:hidden;z-index:10;display:none;box-shadow:0 14px 30px rgba(0,0,0,.45);max-height:240px;overflow-y:auto}
+  .sug button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.04);color:var(--text);font-family:inherit;font-size:13.5px;padding:11px 13px;cursor:pointer}
+  .sug button:last-child{border-bottom:0}
+  .sug button b{color:var(--copper2);font-weight:800}
+  .sug button span{color:var(--muted);font-size:11px;display:block;margin-top:2px}
+  .sug button:hover,.sug button:active{background:rgba(227,163,95,.12)}
+  .photo-box{background:var(--panel2);border:1px dashed var(--line);border-radius:15px;padding:12px;margin-bottom:4px}
+  .photo-head b{font-size:13.5px;display:block}
+  .photo-head span{font-size:11.5px;color:var(--muted);display:block;margin:3px 0 10px;line-height:1.4}
+  .photo-btn{width:100%;border:1.5px solid var(--copper);background:rgba(227,163,95,.12);color:var(--copper2);border-radius:12px;padding:12px;font-size:14px;font-weight:800;font-family:inherit;cursor:pointer}
+  .photo-prev{display:flex;align-items:center;gap:11px;background:rgba(111,208,140,.08);border:1px solid rgba(111,208,140,.3);border-radius:12px;padding:9px}
+  .photo-prev img{width:56px;height:56px;object-fit:cover;border-radius:10px;flex:none}
+  .photo-prev b{font-size:13px;display:block}
+  .photo-prev span{font-size:11px;color:var(--muted);display:block;line-height:1.3}
+  .photo-prev div{flex:1}
+  .photo-prev button{background:none;border:0;color:var(--muted);font-size:16px;cursor:pointer;padding:6px}
   .field{margin-bottom:12px}
   label{display:block;font-size:11.5px;color:var(--muted);margin:0 0 6px;letter-spacing:.03em;font-weight:600}
   input,textarea{width:100%;background:var(--panel2);border:1.5px solid var(--line);color:var(--text);border-radius:13px;padding:13px 14px;font-size:16px;font-family:inherit;outline:none;transition:.15s}
@@ -237,9 +253,20 @@
         <button type="button" class="chip" data-b="Necta">Necta</button>
         <button type="button" class="chip" data-b="Другая">Другая</button>
       </div>
-      <div class="field">
-        <label>Модель (например, ECAM 22.110, Jura E8)</label>
-        <input id="machine" type="text" autocomplete="off" placeholder="Модель или просто опишите машину">
+      <div class="field" style="position:relative">
+        <label>Поиск модели (начните вводить: ECAM, E8, LatteGo…)</label>
+        <input id="machine" type="text" autocomplete="off" placeholder="Например, DeLonghi ECAM 22.110">
+        <div id="sug" class="sug"></div>
+      </div>
+      <div class="photo-box">
+        <div class="photo-head"><b>📷 Не знаете модель?</b><span>Пришлите фото кофемашины — мастер определит модель по снимку</span></div>
+        <input id="photoInput" type="file" accept="image/*" style="display:none">
+        <button type="button" class="photo-btn" id="photoBtn">📷 Определить модель по фото</button>
+        <div id="photoPrev" class="photo-prev" style="display:none">
+          <img id="photoImg" alt="Фото кофемашины">
+          <div><b>Фото прикреплено ✓</b><span>Мастер посмотрит снимок и подскажет модель</span></div>
+          <button type="button" id="photoDel" aria-label="Удалить фото">✕</button>
+        </div>
       </div>
       <div class="row">
         <button type="button" class="btn btn-ghost" id="b2">←</button>
@@ -359,7 +386,26 @@
 <script>
 (function(){
   var API = "https://beautyzon.ru/kofe-lead/submit.php";
-  var st = {type:"", brand:"", problem:"", urgency:"В ближайшие дни", when:"Сегодня"};
+  var st = {type:"", brand:"", problem:"", urgency:"В ближайшие дни", when:"Сегодня", photo:""};
+  var MODELS = [
+    ["DeLonghi","ECAM 22.110"],["DeLonghi","ECAM 23.420"],["DeLonghi","ECAM 25.462"],["DeLonghi","ECAM 350.75"],["DeLonghi","Magnifica S"],["DeLonghi","Magnifica Evo"],["DeLonghi","Dinamica Plus"],["DeLonghi","PrimaDonna Elite"],["DeLonghi","Eletta Explore"],["DeLonghi","Dedica EC685"],["DeLonghi","La Specialista"],
+    ["Jura","E8"],["Jura","E6"],["Jura","E4"],["Jura","D6"],["Jura","J6"],["Jura","S8"],["Jura","Z6"],["Jura","Z10"],["Jura","ENA 8"],["Jura","ENA Micro 9"],["Jura","C60"],["Jura","F50"],["Jura","Giga 6"],["Jura","WE8"],
+    ["Saeco","Incanto"],["Saeco","Intelia"],["Saeco","Xelsis"],["Saeco","GranBaristo"],["Saeco","PicoBaristo"],["Saeco","HD8911"],["Saeco","HD8927"],["Saeco","Syntia"],["Saeco","Talea"],["Saeco","Odea"],
+    ["Philips","2200 Series EP2220"],["Philips","3200 LatteGo EP3246"],["Philips","4300 LatteGo EP4346"],["Philips","5400 LatteGo EP5446"],["Philips","1200 Series"],
+    ["Nivona","CafeRomatica 779"],["Nivona","CafeRomatica 769"],["Nivona","CafeRomatica 759"],["Nivona","CafeRomatica 646"],["Nivona","CafeRomatica 644"],
+    ["Melitta","Caffeo Passione"],["Melitta","Caffeo Solo"],["Melitta","Caffeo CI"],["Melitta","Barista TS Smart"],["Melitta","Purista"],
+    ["Krups","EA810"],["Krups","EA815"],["Krups","EA89"],["Krups","Evidence"],["Krups","Barista"],
+    ["Bosch","VeroCafe"],["Bosch","TIS30129"],["Bosch","Tassimo"],
+    ["Siemens","EQ.6"],["Siemens","EQ.9"],["Siemens","EQ.300"],["Siemens","EQ.500"],["Siemens","TI303"],
+    ["Dr.Coffee","F11"],["Dr.Coffee","F12"],["Dr.Coffee","D9"],
+    ["Jofemar","Coffee Magic"],["Necta","Kikko"],["Necta","Solista"],["Necta","Colibri"],["Necta","Concerto"],["Necta","Astro"],
+    ["La Marzocco","Linea Mini"],["La Marzocco","GS3"],["La Marzocco","Linea Classic"],
+    ["Rancilio","Silvia"],["Rancilio","Silvia Pro"],["Rancilio","Classe 5"],
+    ["Simonelli","Appia"],["Simonelli","Oscar"],["Simonelli","Musica"],
+    ["Lelit","Anna"],["Lelit","Elizabeth"],["Lelit","Bianca"],["Lelit","MaraX"],
+    ["Gaggia","Classic"],["Gaggia","Baby"],
+    ["Nespresso","Vertuo"],["Nespresso","Citiz"],["Dolce Gusto","Piccolo"]
+  ];
   var $ = function(id){ return document.getElementById(id); };
   var cur = 1;
   var orderNo = Math.floor(1000 + Math.random()*9000);
@@ -402,6 +448,74 @@
       else if (st.brand && inp.value.trim() === st.brand) inp.value = b.dataset.b;
     });
   });
+  // model search suggestions
+  var sug = $("sug");
+  function norm(s){ return (s || "").toLowerCase().replace(/ё/g, "е"); }
+  function renderSug(q){
+    q = norm(q).trim();
+    if (!q){ sug.style.display = "none"; sug.innerHTML = ""; return; }
+    var found = MODELS.filter(function(m){ return norm(m[0] + " " + m[1]).indexOf(q) !== -1; }).slice(0, 8);
+    if (!found.length){ sug.style.display = "none"; sug.innerHTML = ""; return; }
+    sug.innerHTML = "";
+    found.forEach(function(m){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.innerHTML = "<b>" + m[0] + "</b> " + m[1] + "<span>" + m[0] + " · нажмите, чтобы выбрать</span>";
+      b.addEventListener("click", function(){
+        $("machine").value = m[0] + " " + m[1];
+        st.brand = m[0];
+        document.querySelectorAll("#brandChips .chip").forEach(function(x){ x.classList.toggle("sel", x.dataset.b === m[0]); });
+        sug.style.display = "none";
+      });
+      sug.appendChild(b);
+    });
+    sug.style.display = "block";
+  }
+  $("machine").addEventListener("input", function(){ renderSug(this.value); st.brand = ""; });
+  $("machine").addEventListener("focus", function(){ if (this.value.trim()) renderSug(this.value); });
+  document.addEventListener("click", function(e){
+    if (!e.target.closest("#sug") && e.target.id !== "machine") sug.style.display = "none";
+  });
+
+  // photo upload + compress
+  function compressImage(file, cb){
+    var reader = new FileReader();
+    reader.onload = function(ev){
+      var img = new Image();
+      img.onload = function(){
+        var max = 1024, w = img.width, h = img.height;
+        if (w > max || h > max){ if (w > h){ h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; } }
+        var c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+        try { cb(c.toDataURL("image/jpeg", 0.78)); } catch(e){ cb(""); }
+      };
+      img.onerror = function(){ cb(""); };
+      img.src = ev.target.result;
+    };
+    reader.onerror = function(){ cb(""); };
+    reader.readAsDataURL(file);
+  }
+  $("photoBtn").addEventListener("click", function(){ $("photoInput").click(); });
+  $("photoInput").addEventListener("change", function(){
+    var f = this.files && this.files[0];
+    if (!f) return;
+    if (!/^image\//.test(f.type)){ alert("Выберите фото (jpg или png)"); return; }
+    compressImage(f, function(dataUrl){
+      if (!dataUrl){ alert("Не удалось обработать фото, попробуйте другое"); return; }
+      st.photo = dataUrl;
+      $("photoImg").src = dataUrl;
+      $("photoPrev").style.display = "flex";
+      $("photoBtn").style.display = "none";
+    });
+  });
+  $("photoDel").addEventListener("click", function(){
+    st.photo = "";
+    $("photoInput").value = "";
+    $("photoPrev").style.display = "none";
+    $("photoBtn").style.display = "block";
+  });
+
   $("n2").addEventListener("click", function(){
     if (!$("machine").value.trim() && !st.brand) st.brand = "Не указана";
     go(3);
@@ -446,6 +560,7 @@
     if (phone.replace(/\D/g,"").length < 10){ showErr($("e5"), "Проверьте номер телефона — нужно 10 цифр."); return; }
     var machine = $("machine").value.trim();
     if (!machine) machine = st.brand || "Не указана";
+    if (st.photo && (!machine || machine === "Не указана") && st.brand === "Не указана") machine = "Определить по фото";
     var problem = "Тип: " + st.type + ". Марка/модель: " + machine
       + ". Проблема: " + st.problem + " (" + st.urgency + ")"
       + ". Когда удобно: " + st.when;
@@ -458,7 +573,7 @@
     fetch(API, {
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({name:name, phone:phone, machine:machine, problem:problem, page:location.href})
+      body: JSON.stringify({name:name, phone:phone, machine:machine, problem:problem, page:location.href, photo: st.photo})
     }).then(function(r){ return r.json(); }).then(function(d){
       if (d && d.ok){
         document.querySelectorAll(".screen").forEach(function(s){ s.classList.remove("on"); });
@@ -469,7 +584,8 @@
           + "Машина: " + (st.brand && machine.indexOf(st.brand) === 0 ? machine : (st.brand ? st.brand + " " + machine : machine)) + "<br>"
           + "Тип: " + st.type + "<br>"
           + "Проблема: " + st.problem + " (" + st.urgency + ")<br>"
-          + "Удобно: " + st.when + (address ? "<br>Адрес: " + address : "");
+          + "Удобно: " + st.when + (address ? "<br>Адрес: " + address : "")
+          + (st.photo ? "<br>📷 Фото прикреплено — мастер определит модель" : "");
         window.scrollTo({top:0, behavior:"smooth"});
         confetti();
         try { if (navigator.vibrate) navigator.vibrate([30,40,30]); } catch(e){}
