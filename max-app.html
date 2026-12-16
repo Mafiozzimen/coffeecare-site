@@ -2,101 +2,137 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14110e">
-<meta name="description" content="Ремонт кофемашин в Москве с выездом. Частный мастер Руслан. Диагностика бесплатно при ремонте, гарантия, приезд в день обращения.">
-<title>Кофемастер Pro — вызов мастера по кофемашинам</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#120f0c">
+<meta name="description" content="Кофемастер Pro — умный мастер по кофемашинам в Москве. Выезд, диагностика, ремонт и обслуживание. Заявка онлайн за 1 минуту.">
+<title>Кофемастер Pro — умный вызов мастера</title>
 <style>
   :root{
-    --bg:#14110e; --bg2:#1b1612; --card:#221c16; --card2:#2a221a; --line:#3a2e22;
-    --text:#f6efe4; --muted:#b8a993; --copper:#e0a05e; --copper2:#f4bf80;
-    --ok:#6fcf8a; --err:#ef7d6a; --radius:18px;
-    --grad:linear-gradient(135deg,#e0a05e 0%,#f4bf80 100%);
+    --bg:#120f0c; --panel:#1e1813; --panel2:#28201a; --line:#3b2f24;
+    --text:#f7f0e6; --muted:#b5a691; --copper:#e3a35f; --copper2:#f7c68a;
+    --ok:#6fd08c; --err:#f07e6a; --blue:#7fb8ff;
+    --grad:linear-gradient(135deg,#e3a35f 0%,#f7c68a 100%);
+    --shadow:0 18px 44px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
     background:
-      radial-gradient(900px 420px at 85% -80px, rgba(224,160,94,.22), transparent 60%),
-      radial-gradient(700px 380px at -10% 15%, rgba(224,160,94,.08), transparent 60%),
+      radial-gradient(900px 460px at 90% -100px, rgba(227,163,95,.24), transparent 62%),
+      radial-gradient(700px 420px at -20% 30%, rgba(227,163,95,.08), transparent 60%),
       var(--bg);
     color:var(--text); min-height:100vh; padding:0 14px 110px;
   }
-  .wrap{max-width:480px;margin:0 auto}
-  header{display:flex;align-items:center;justify-content:space-between;padding:16px 2px 10px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em}
-  .logo{width:38px;height:38px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font-size:20px;color:#1a130c;box-shadow:0 6px 18px rgba(224,160,94,.35)}
-  .brand small{display:block;font-size:10px;letter-spacing:.14em;color:var(--copper2);font-weight:700;text-transform:uppercase}
-  .top-call{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--text);font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:9px 13px;background:rgba(255,255,255,.03)}
-  .top-call span{font-size:15px}
+  .wrap{max-width:500px;margin:0 auto}
+  header{display:flex;align-items:center;justify-content:space-between;padding:14px 2px 8px;position:sticky;top:0;z-index:30;background:linear-gradient(180deg, rgba(18,15,12,.96) 70%, transparent);backdrop-filter:blur(8px)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.02em;font-size:15px}
+  .logo{width:38px;height:38px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font-size:20px;color:#1a130c;box-shadow:0 6px 18px rgba(227,163,95,.35)}
+  .brand small{display:block;font-size:9.5px;letter-spacing:.14em;color:var(--copper2);font-weight:800;text-transform:uppercase;margin-top:1px}
+  .hcall{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--text);font-size:12.5px;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:rgba(255,255,255,.03)}
 
-  .hero{padding:8px 2px 14px}
-  .pill{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--copper2);font-weight:800;background:rgba(224,160,94,.1);border:1px solid rgba(224,160,94,.25);padding:7px 11px;border-radius:999px}
-  .pill i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(111,207,138,.15)}
-  h1{font-size:29px;line-height:1.12;margin:12px 0 8px;font-weight:850;letter-spacing:-.01em}
+  .hero{padding:6px 2px 12px;display:flex;gap:14px;align-items:center}
+  .hero-txt{flex:1}
+  .pill{display:inline-flex;align-items:center;gap:7px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--copper2);font-weight:800;background:rgba(227,163,95,.1);border:1px solid rgba(227,163,95,.25);padding:6px 10px;border-radius:999px}
+  .pill i{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(111,208,140,.18)}
+  h1{font-size:25px;line-height:1.12;margin:9px 0 5px;font-weight:850;letter-spacing:-.01em}
   h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .sub{color:var(--muted);font-size:14.5px;line-height:1.5;margin:0}
+  .sub{color:var(--muted);font-size:13px;line-height:1.45;margin:0}
+  .hero-art{width:92px;height:112px;flex:none;display:grid;place-items:center}
+  .hero-art svg{width:100%;height:100%;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))}
 
-  .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 14px}
-  .trust div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 9px;text-align:center}
-  .trust b{display:block;font-size:13px;color:var(--copper2)}
-  .trust span{font-size:10.5px;color:var(--muted);line-height:1.3;display:block;margin-top:3px}
+  .tracker{display:flex;align-items:center;gap:10px;margin:6px 0 12px}
+  .bar{flex:1;height:6px;border-radius:99px;background:var(--panel2);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .35s cubic-bezier(.4,0,.2,1)}
+  .tracker span{font-size:11px;color:var(--muted);font-weight:700;min-width:78px;text-align:right}
 
-  .call-big{
-    display:flex;align-items:center;justify-content:center;gap:10px;
-    background:var(--grad);color:#1a130c;font-weight:850;font-size:19px;text-decoration:none;
-    padding:16px;border-radius:16px;box-shadow:0 12px 28px rgba(224,160,94,.28);
-  }
-  .call-big span{font-size:22px}
-  .or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px;margin:15px 0 11px;text-transform:uppercase;letter-spacing:.12em}
-  .or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+  .screen{display:none;animation:in .28s ease}
+  .screen.on{display:block}
+  @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .q{font-size:18px;font-weight:850;margin:0 0 3px;letter-spacing:-.01em}
+  .qhint{font-size:12.5px;color:var(--muted);margin:0 0 14px;line-height:1.4}
 
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:0 14px 34px rgba(0,0,0,.28)}
-  .steps{display:flex;gap:6px;margin-bottom:14px}
-  .steps i{flex:1;height:4px;border-radius:99px;background:var(--card2);transition:.25s}
-  .steps i.on{background:var(--grad)}
-  .step-title{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:10px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-  .chip{border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:12px;padding:10px 12px;font-size:13.5px;font-family:inherit;cursor:pointer;transition:.15s}
-  .chip.sel{border-color:var(--copper);background:rgba(224,160,94,.14);color:var(--copper2);font-weight:700}
-  label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px;letter-spacing:.03em}
-  input,textarea{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:13px 14px;font-size:16px;font-family:inherit;outline:none;transition:.15s}
-  input:focus,textarea:focus{border-color:var(--copper);box-shadow:0 0 0 3px rgba(224,160,94,.12)}
-  textarea{min-height:76px;resize:vertical}
+  .types{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .type{position:relative;border:1.5px solid var(--line);background:var(--panel2);border-radius:16px;padding:12px 11px;cursor:pointer;transition:.18s;text-align:left;color:var(--text);font-family:inherit;display:flex;flex-direction:column;gap:8px;min-height:118px}
+  .type svg{width:100%;height:54px}
+  .type b{font-size:13.5px;display:block;line-height:1.2}
+  .type span{font-size:10.5px;color:var(--muted);line-height:1.3;display:block;margin-top:2px}
+  .type.sel{border-color:var(--copper);background:rgba(227,163,95,.12);box-shadow:0 0 0 3px rgba(227,163,95,.12)}
+  .type.sel b{color:var(--copper2)}
+  .type .tick{position:absolute;top:9px;right:9px;width:20px;height:20px;border-radius:50%;background:var(--grad);color:#1a130c;font-size:12px;font-weight:900;display:none;place-items:center}
+  .type.sel .tick{display:grid}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.5px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 13px;font-size:13.5px;font-family:inherit;cursor:pointer;transition:.15s}
+  .chip.sel{border-color:var(--copper);background:rgba(227,163,95,.14);color:var(--copper2);font-weight:800}
+
+  .probs{display:grid;gap:9px}
+  .prob{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);background:var(--panel2);border-radius:15px;padding:11px 12px;cursor:pointer;transition:.18s;color:var(--text);font-family:inherit;text-align:left;width:100%}
+  .prob .ico{width:42px;height:42px;border-radius:12px;background:rgba(227,163,95,.1);display:grid;place-items:center;font-size:20px;flex:none}
+  .prob b{font-size:14px;display:block}
+  .prob span{font-size:11px;color:var(--muted);display:block;margin-top:2px;line-height:1.3}
+  .prob.sel{border-color:var(--copper);background:rgba(227,163,95,.12)}
+  .prob.sel .ico{background:var(--grad)}
+  .prob .arrow{margin-left:auto;color:var(--muted);font-size:16px;transition:.2s}
+  .prob.sel .arrow{color:var(--copper2);transform:translateX(2px)}
+
   .field{margin-bottom:12px}
-  .row{display:flex;gap:10px;margin-top:4px}
-  .btn{border:0;border-radius:14px;padding:15px;font-size:15.5px;font-weight:800;font-family:inherit;cursor:pointer;transition:.15s}
-  .btn-main{flex:1;background:var(--grad);color:#1a130c;box-shadow:0 8px 22px rgba(224,160,94,.24)}
-  .btn-ghost{background:var(--card2);color:var(--muted);border:1px solid var(--line);padding:15px 18px}
+  label{display:block;font-size:11.5px;color:var(--muted);margin:0 0 6px;letter-spacing:.03em;font-weight:600}
+  input,textarea{width:100%;background:var(--panel2);border:1.5px solid var(--line);color:var(--text);border-radius:13px;padding:13px 14px;font-size:16px;font-family:inherit;outline:none;transition:.15s}
+  input:focus,textarea:focus{border-color:var(--copper);box-shadow:0 0 0 3px rgba(227,163,95,.12)}
+  textarea{min-height:72px;resize:vertical}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+  .row{display:flex;gap:10px;margin-top:14px}
+  .btn{border:0;border-radius:14px;padding:15px;font-size:15.5px;font-weight:850;font-family:inherit;cursor:pointer;transition:.15s}
+  .btn-main{flex:1;background:var(--grad);color:#1a130c;box-shadow:0 10px 24px rgba(227,163,95,.24)}
+  .btn-main:active{transform:translateY(1px)}
+  .btn-ghost{background:var(--panel2);color:var(--muted);border:1px solid var(--line);padding:15px 17px}
   .btn:disabled{opacity:.55}
-  .note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.4}
-  .msg{padding:12px 14px;border-radius:12px;font-size:14px;margin-top:12px;display:none;line-height:1.4}
-  .msg.err{display:block;background:rgba(239,125,106,.12);border:1px solid rgba(239,125,106,.35);color:#f4c5bc}
+  .msg{padding:11px 13px;border-radius:12px;font-size:13px;margin-top:11px;display:none;line-height:1.4}
+  .msg.err{display:block;background:rgba(240,126,106,.12);border:1px solid rgba(240,126,106,.35);color:#f5c7bf}
+  .hintline{font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.45}
 
-  .done{display:none;text-align:center;padding:26px 16px}
-  .done.show{display:block}
-  .check{width:74px;height:74px;border-radius:50%;margin:0 auto 14px;background:rgba(111,207,138,.14);border:2px solid rgba(111,207,138,.5);display:grid;place-items:center;font-size:34px;animation:pop .35s ease}
-  @keyframes pop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
-  .done h2{margin:0 0 8px;font-size:22px}
-  .done p{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 16px}
-  .done .call-big,.done .chatlink{margin-top:10px}
-  .chatlink{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--copper2);border:1px dashed var(--line);border-radius:14px;padding:14px;font-size:14.5px;font-weight:700;background:rgba(255,255,255,.02)}
+  /* success */
+  .done{text-align:center;padding:12px 4px 6px;display:none}
+  .done.on{display:block;animation:in .35s ease}
+  .check{width:78px;height:78px;border-radius:50%;margin:0 auto 14px;background:rgba(111,208,140,.14);border:2px solid rgba(111,208,140,.55);display:grid;place-items:center;font-size:36px;animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes pop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+  .done h2{margin:0 0 8px;font-size:23px}
+  .done p{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 6px}
+  .summary{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;margin:14px 0;text-align:left;font-size:12.5px;line-height:1.6;color:var(--muted)}
+  .summary b{color:var(--text)}
+  .bigcall{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--grad);color:#1a130c;font-weight:850;font-size:18px;text-decoration:none;padding:15px;border-radius:15px;margin-top:10px;box-shadow:0 12px 26px rgba(227,163,95,.26)}
+  .chatlink{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--copper2);border:1px dashed var(--line);border-radius:14px;padding:13px;font-size:14px;font-weight:750;background:rgba(255,255,255,.02);margin-top:9px}
 
-  .sec-title{font-size:18px;font-weight:800;margin:24px 2px 10px}
+  .sec-title{font-size:18px;font-weight:850;margin:24px 2px 10px}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px}
+  .feat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px}
+  .feat .ic{font-size:19px;display:block;margin-bottom:6px}
   .feat b{display:block;font-size:13.5px;margin-bottom:4px}
   .feat span{font-size:11.5px;color:var(--muted);line-height:1.4;display:block}
-  .feat .ic{font-size:19px;margin-bottom:6px;display:block}
-  .brands{margin-top:14px;color:var(--muted);font-size:12px;line-height:1.8;text-align:center}
+
+  .faq{display:grid;gap:8px}
+  .qa{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+  .qa button{width:100%;background:none;border:0;color:var(--text);font-family:inherit;font-size:13.5px;font-weight:750;text-align:left;padding:13px 14px;display:flex;justify-content:space-between;gap:10px;cursor:pointer}
+  .qa button span{color:var(--copper2);transition:.2s}
+  .qa .a{max-height:0;overflow:hidden;transition:max-height .25s ease;color:var(--muted);font-size:12.5px;line-height:1.5;padding:0 14px}
+  .qa.open .a{max-height:220px;padding:0 14px 13px}
+  .qa.open button span{transform:rotate(45deg)}
+
+  .brands{margin-top:14px;color:var(--muted);font-size:11.5px;line-height:1.8;text-align:center}
   .brands b{color:var(--text)}
-  .foot{margin:20px 0 6px;color:var(--muted);font-size:11.5px;text-align:center;line-height:1.6}
+  .foot{margin:18px 0 6px;color:var(--muted);font-size:11px;text-align:center;line-height:1.6}
   .foot a{color:var(--copper2);text-decoration:none}
-  .sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(20,17,14,.92) 35%);display:flex;gap:8px;justify-content:center;z-index:20}
-  .sticky a{flex:1;max-width:230px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-size:14px;font-weight:800;border-radius:14px;padding:13px}
+  .sticky{position:fixed;left:0;right:0;bottom:0;padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(18,15,12,.94) 38%);display:flex;gap:8px;justify-content:center;z-index:40}
+  .sticky a{flex:1;max-width:235px;display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;font-size:13.5px;font-weight:850;border-radius:14px;padding:13px}
   .sticky .s-call{background:var(--grad);color:#1a130c}
-  .sticky .s-chat{background:var(--card);border:1px solid var(--line);color:var(--text)}
+  .sticky .s-chat{background:var(--panel);border:1px solid var(--line);color:var(--text)}
+
+  .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+  .confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;opacity:.95;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
 </style>
 </head>
 <body>
@@ -106,85 +142,207 @@
       <div class="logo">☕</div>
       <div>Кофемастер Pro<small>частный мастер · Москва</small></div>
     </div>
-    <a class="top-call" href="tel:+79057073577"><span>📞</span>Позвонить</a>
+    <a class="hcall" href="tel:+79057073577">📞 Позвонить</a>
   </header>
 
   <section class="hero">
-    <span class="pill"><i></i>Принимаю заявки сейчас</span>
-    <h1>Кофемашина сломалась?<br><em>Приеду и починю.</em></h1>
-    <p class="sub">Частный мастер Руслан. Ремонт и обслуживание кофемашин всех марок — от домашних до вендинговых. Выезд по Москве, диагностика бесплатно при ремонте.</p>
+    <div class="hero-txt">
+      <span class="pill"><i></i>Руслан на связи · 9:00–21:00</span>
+      <h1>Умный мастер<br><em>для вашей кофемашины</em></h1>
+      <p class="sub">Ответьте на пару вопросов — я сразу пойму, что с машиной, и назову ориентир по цене.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 120 150" fill="none">
+        <defs>
+          <linearGradient id="gm" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f7c68a"/><stop offset="1" stop-color="#c8863f"/>
+          </linearGradient>
+        </defs>
+        <rect x="20" y="18" width="80" height="102" rx="14" fill="#221b15" stroke="#4a3a2b" stroke-width="2"/>
+        <rect x="30" y="28" width="60" height="20" rx="6" fill="url(#gm)" opacity=".88"/>
+        <circle cx="42" cy="38" r="3.4" fill="#1d1712"/>
+        <circle cx="54" cy="38" r="3.4" fill="#1d1712"/>
+        <circle cx="66" cy="38" r="3.4" fill="#1d1712"/>
+        <rect x="34" y="58" width="52" height="34" rx="8" fill="#2c231b" stroke="#4a3a2b"/>
+        <path d="M60 66c8 4 8 12 0 16-8-4-8-12 0-16z" fill="url(#gm)"/>
+        <rect x="48" y="96" width="24" height="10" rx="4" fill="#3a2e22"/>
+        <rect x="36" y="120" width="48" height="9" rx="4.5" fill="url(#gm)" opacity=".9"/>
+        <path d="M52 44v8M68 44v8" stroke="#f7c68a" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+      </svg>
+    </div>
   </section>
 
-  <div class="trust">
-    <div><b>0 ₽</b><span>диагностика при ремонте</span></div>
-    <div><b>90 дней</b><span>гарантия на работу</span></div>
-    <div><b>9–21</b><span>ежедневно, выезд в день обращения</span></div>
+  <div class="tracker" id="tracker">
+    <div class="bar"><i id="barFill"></i></div>
+    <span id="stepLabel">Шаг 1 из 5</span>
   </div>
 
-  <a class="call-big" href="tel:+79057073577"><span>📞</span>+7 905 707-35-77</a>
+  <section class="card">
+    <!-- STEP 1: machine type -->
+    <div class="screen on" id="s1">
+      <h2 class="q">Какая у вас кофемашина?</h2>
+      <p class="qhint">Выберите тип — от него зависят болячки и ремонт.</p>
+      <div class="types" id="typeGrid">
+        <button type="button" class="type" data-v="Автоматическая">
+          <span class="tick">✓</span>
+          <svg viewBox="0 0 100 60"><rect x="18" y="6" width="64" height="50" rx="8" fill="#2c231b" stroke="#5a4635"/><rect x="26" y="13" width="48" height="10" rx="3" fill="#e3a35f" opacity=".85"/><rect x="28" y="30" width="24" height="16" rx="4" fill="#3b2f24"/><rect x="58" y="30" width="16" height="4" rx="2" fill="#e3a35f"/><path d="M50 46c5 0 8-4 8-7H42c0 3 3 7 8 7z" fill="#d8c7b1"/></svg>
+          <div><b>Автоматическая</b><span>DeLonghi, Jura, Saeco, Philips…</span></div>
+        </button>
+        <button type="button" class="type" data-v="Рожковая">
+          <span class="tick">✓</span>
+          <svg viewBox="0 0 100 60"><rect x="12" y="12" width="76" height="38" rx="7" fill="#2c231b" stroke="#5a4635"/><circle cx="36" cy="30" r="10" fill="#3b2f24" stroke="#e3a35f" stroke-width="2"/><rect x="54" y="22" width="26" height="5" rx="2.5" fill="#e3a35f"/><path d="M64 34h10l-2 10h-6z" fill="#d8c7b1"/><rect x="60" y="14" width="6" height="6" rx="2" fill="#8a6a4a"/></svg>
+          <div><b>Рожковая</b><span>La Marzocco, Rancilio, Lelit…</span></div>
+        </button>
+        <button type="button" class="type" data-v="Капсульная">
+          <span class="tick">✓</span>
+          <svg viewBox="0 0 100 60"><rect x="20" y="10" width="60" height="42" rx="12" fill="#2c231b" stroke="#5a4635"/><circle cx="50" cy="26" r="9" fill="#e3a35f" opacity=".85"/><rect x="38" y="42" width="24" height="4" rx="2" fill="#3b2f24"/><rect x="46" y="16" width="8" height="8" rx="2" fill="#1d1712"/></svg>
+          <div><b>Капсульная</b><span>Nespresso, Dolce Gusto…</span></div>
+        </button>
+        <button type="button" class="type" data-v="Вендинговая">
+          <span class="tick">✓</span>
+          <svg viewBox="0 0 100 60"><rect x="26" y="4" width="48" height="52" rx="7" fill="#2c231b" stroke="#5a4635"/><rect x="34" y="11" width="32" height="18" rx="4" fill="#3b2f24"/><circle cx="42" cy="20" r="3" fill="#e3a35f"/><circle cx="50" cy="20" r="3" fill="#e3a35f"/><circle cx="58" cy="20" r="3" fill="#e3a35f"/><rect x="38" y="34" width="24" height="6" rx="3" fill="#e3a35f"/><rect x="42" y="44" width="16" height="4" rx="2" fill="#8a6a4a"/></svg>
+          <div><b>Вендинговая</b><span>Jofemar, Necta, Unicum…</span></div>
+        </button>
+        <button type="button" class="type" data-v="Профессиональная">
+          <span class="tick">✓</span>
+          <svg viewBox="0 0 100 60"><rect x="10" y="10" width="80" height="40" rx="8" fill="#2c231b" stroke="#5a4635"/><rect x="18" y="18" width="22" height="10" rx="3" fill="#e3a35f"/><rect x="46" y="18" width="10" height="24" rx="3" fill="#3b2f24"/><rect x="62" y="18" width="20" height="10" rx="3" fill="#e3a35f" opacity=".7"/><circle cx="32" cy="38" r="4" fill="#8a6a4a"/></svg>
+          <div><b>Профессиональная</b><span>Кофейни, рестораны, офисы</span></div>
+        </button>
+        <button type="button" class="type" data-v="Не знаю">
+          <span class="tick">✓</span>
+          <svg viewBox="0 0 100 60"><circle cx="50" cy="30" r="21" fill="#2c231b" stroke="#5a4635" stroke-width="2"/><text x="50" y="38" text-anchor="middle" font-size="24" font-weight="800" fill="#e3a35f">?</text></svg>
+          <div><b>Не знаю</b><span>Подскажу по фото и описанию</span></div>
+        </button>
+      </div>
+      <div class="row"><button type="button" class="btn btn-main" id="n1">Далее →</button></div>
+      <div class="msg err" id="e1"></div>
+    </div>
 
-  <div class="or">или оставьте заявку за минуту</div>
-
-  <section class="card" id="formCard">
-    <div class="steps"><i class="on" id="dot1"></i><i id="dot2"></i></div>
-
-    <div id="step1">
-      <div class="step-title">Шаг 1 из 2 · Что случилось?</div>
-      <div class="chips" id="problemChips">
-        <button type="button" class="chip" data-v="Не включается">Не включается</button>
-        <button type="button" class="chip" data-v="Течёт вода">Течёт вода</button>
-        <button type="button" class="chip" data-v="Не варит / ошибка на дисплее">Ошибка / не варит</button>
-        <button type="button" class="chip" data-v="Чистка и обслуживание">Чистка / обслуживание</button>
-        <button type="button" class="chip" data-v="Шумит / гудит">Шумит / гудит</button>
-        <button type="button" class="chip" data-v="Другое">Другое</button>
+    <!-- STEP 2: brand + model -->
+    <div class="screen" id="s2">
+      <h2 class="q">Марка и модель</h2>
+      <p class="qhint">Если знаете модель — напишите. Если нет, выберите марку.</p>
+      <div class="chips" id="brandChips" style="margin-bottom:12px">
+        <button type="button" class="chip" data-b="DeLonghi">DeLonghi</button>
+        <button type="button" class="chip" data-b="Jura">Jura</button>
+        <button type="button" class="chip" data-b="Saeco">Saeco</button>
+        <button type="button" class="chip" data-b="Philips">Philips</button>
+        <button type="button" class="chip" data-b="Nivona">Nivona</button>
+        <button type="button" class="chip" data-b="Melitta">Melitta</button>
+        <button type="button" class="chip" data-b="Krups">Krups</button>
+        <button type="button" class="chip" data-b="Bosch">Bosch</button>
+        <button type="button" class="chip" data-b="Siemens">Siemens</button>
+        <button type="button" class="chip" data-b="Dr.Coffee">Dr.Coffee</button>
+        <button type="button" class="chip" data-b="Jofemar">Jofemar</button>
+        <button type="button" class="chip" data-b="Necta">Necta</button>
+        <button type="button" class="chip" data-b="Другая">Другая</button>
       </div>
       <div class="field">
-        <label>Марка и модель кофемашины</label>
-        <div class="chips" id="brandChips" style="margin-bottom:8px">
-          <button type="button" class="chip" data-b="DeLonghi">DeLonghi</button>
-          <button type="button" class="chip" data-b="Jura">Jura</button>
-          <button type="button" class="chip" data-b="Saeco">Saeco</button>
-          <button type="button" class="chip" data-b="Philips">Philips</button>
-          <button type="button" class="chip" data-b="Nivona">Nivona</button>
-        </div>
-        <input id="machine" type="text" placeholder="Например, DeLonghi ECAM 22.110">
+        <label>Модель (например, ECAM 22.110, Jura E8)</label>
+        <input id="machine" type="text" autocomplete="off" placeholder="Модель или просто опишите машину">
       </div>
-      <div class="row"><button type="button" class="btn btn-main" id="nextBtn">Далее →</button></div>
-      <div class="msg err" id="err1"></div>
+      <div class="row">
+        <button type="button" class="btn btn-ghost" id="b2">←</button>
+        <button type="button" class="btn btn-main" id="n2">Далее →</button>
+      </div>
     </div>
 
-    <div id="step2" style="display:none">
-      <div class="step-title">Шаг 2 из 2 · Как с вами связаться</div>
+    <!-- STEP 3: problem -->
+    <div class="screen" id="s3">
+      <h2 class="q">Что случилось?</h2>
+      <p class="qhint">Выберите главную проблему — потом можно добавить деталей.</p>
+      <div class="probs" id="probList">
+        <button type="button" class="prob" data-v="Не включается"><span class="ico">🔌</span><div><b>Не включается</b><span>нет реакции, не горит экран</span></div><span class="arrow">›</span></button>
+        <button type="button" class="prob" data-v="Течёт вода"><span class="ico">💧</span><div><b>Течёт вода</b><span>лужа под машиной, капает</span></div><span class="arrow">›</span></button>
+        <button type="button" class="prob" data-v="Не варит / ошибка на дисплее"><span class="ico">⚠️</span><div><b>Ошибка на дисплее / не варит</b><span>код ошибки, общий сбой, встала</span></div><span class="arrow">›</span></button>
+        <button type="button" class="prob" data-v="Кофе холодный / не греет"><span class="ico">🌡️</span><div><b>Кофе холодный / не греет</b><span>нагрев, термодатчик, ТЭН</span></div><span class="arrow">›</span></button>
+        <button type="button" class="prob" data-v="Шумит / гудит / не качает воду"><span class="ico">🔊</span><div><b>Шумит, гудит, не качает воду</b><span>помпа, завоздушивание, засор</span></div><span class="arrow">›</span></button>
+        <button type="button" class="prob" data-v="Проблема с молоком / капучинатором"><span class="ico">🥛</span><div><b>Капучинатор / пенка</b><span>не взбивает, течёт молоко</span></div><span class="arrow">›</span></button>
+        <button type="button" class="prob" data-v="Кофе горчит / кислит / слабый"><span class="ico">☕</span><div><b>Вкус испортился</b><span>горчит, кислит, слабый поток</span></div><span class="arrow">›</span></button>
+        <button type="button" class="prob" data-v="Чистка, декальцинация, обслуживание"><span class="ico">🧼</span><div><b>Чистка и обслуживание</b><span>профилактика, накипь, заварочный блок</span></div><span class="arrow">›</span></button>
+        <button type="button" class="prob" data-v="Другое"><span class="ico">🛠️</span><div><b>Другое</b><span>опишу проблему ниже</span></div><span class="arrow">›</span></button>
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label>Насколько срочно?</label>
+        <div class="chips" id="urgChips">
+          <button type="button" class="chip" data-u="Срочно">🔥 Срочно</button>
+          <button type="button" class="chip sel" data-u="В ближайшие дни">📅 В ближайшие дни</button>
+          <button type="button" class="chip" data-u="Не горит">🌿 Не горит</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Что ещё важно? (необязательно)</label>
+        <textarea id="details" placeholder="Например: ошибка E04, течёт снизу, после включения шумит и не набирает воду…"></textarea>
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-ghost" id="b3">←</button>
+        <button type="button" class="btn btn-main" id="n3">Далее →</button>
+      </div>
+      <div class="msg err" id="e3"></div>
+    </div>
+
+    <!-- STEP 4: address -->
+    <div class="screen" id="s4">
+      <h2 class="q">Куда приехать?</h2>
+      <p class="qhint">Район и адрес — чтобы прикинуть время выезда.</p>
+      <div class="field"><label>Район / адрес</label><input id="address" type="text" autocomplete="street-address" placeholder="Например, м. Сокол, ул. Ленина 5"></div>
+      <div class="field"><label>Когда удобно?</label>
+        <div class="chips" id="whenChips">
+          <button type="button" class="chip sel" data-w="Сегодня">Сегодня</button>
+          <button type="button" class="chip" data-w="Завтра">Завтра</button>
+          <button type="button" class="chip" data-w="В выходные">В выходные</button>
+          <button type="button" class="chip" data-w="Как получится">Как получится</button>
+        </div>
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-ghost" id="b4">←</button>
+        <button type="button" class="btn btn-main" id="n4">Далее →</button>
+      </div>
+    </div>
+
+    <!-- STEP 5: contacts -->
+    <div class="screen" id="s5">
+      <h2 class="q">Как с вами связаться?</h2>
+      <p class="qhint">Последний шаг — и заявка у мастера.</p>
       <div class="field"><label>Ваше имя</label><input id="name" type="text" autocomplete="name" placeholder="Как к вам обращаться"></div>
       <div class="field"><label>Телефон</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 999 123-45-67"></div>
-      <div class="field"><label>Адрес или район (необязательно)</label><input id="address" type="text" placeholder="Например, м. Сокол, ул. Ленина 5"></div>
-      <div class="field"><label>Комментарий (необязательно)</label><textarea id="comment" placeholder="Опишите проблему, если краткого описания мало"></textarea></div>
       <div class="row">
-        <button type="button" class="btn btn-ghost" id="backBtn">←</button>
+        <button type="button" class="btn btn-ghost" id="b5">←</button>
         <button type="button" class="btn btn-main" id="sendBtn">Отправить заявку</button>
       </div>
-      <div class="msg err" id="err2"></div>
+      <div class="msg err" id="e5"></div>
+      <div class="hintline">Нажимая «Отправить заявку», вы соглашаетесь на обработку контактных данных для связи по заявке.</div>
     </div>
 
+    <!-- DONE -->
     <div class="done" id="done">
       <div class="check">✓</div>
       <h2>Заявка принята!</h2>
-      <p>Мастер Руслан свяжется с вами в течение 15 минут в рабочее время (9:00–21:00). Если срочно — звоните напрямую.</p>
-      <a class="call-big" href="tel:+79057073577"><span>📞</span>+7 905 707-35-77</a>
+      <p>Мастер Руслан свяжется с вами в течение 15 минут в рабочее время (9:00–21:00).</p>
+      <div class="summary" id="summary"></div>
+      <a class="bigcall" href="tel:+79057073577">📞 +7 905 707-35-77</a>
       <a class="chatlink" href="https://max.ru/se15144637_1_bot?start=sitesuccess" target="_blank" rel="noopener">💬 Открыть чат с мастером в MAX</a>
     </div>
-    <div class="note" id="formNote">Нажимая «Отправить заявку», вы соглашаетесь на обработку контактных данных для связи по заявке.</div>
   </section>
 
-  <div class="sec-title">Почему ко мне обращаются</div>
+  <div class="sec-title">Почему это удобно</div>
   <div class="grid2">
-    <div class="feat"><span class="ic">🚗</span><b>Выезд на дом</b><span>Приезжаю в удобное время по всей Москве, ремонт чаще всего в день обращения.</span></div>
+    <div class="feat"><span class="ic">🚗</span><b>Выезд на дом</b><span>Приезжаю в удобное время по всей Москве, чаще всего в день обращения.</span></div>
     <div class="feat"><span class="ic">🔧</span><b>Частный мастер</b><span>Без наценок сервиса: платите за работу, а не за вывеску.</span></div>
     <div class="feat"><span class="ic">🛡️</span><b>Гарантия 90 дней</b><span>На работу и запчасти. Если что-то не так — вернусь и исправлю.</span></div>
-    <div class="feat"><span class="ic">☕</span><b>Все марки</b><span>Рожковые, автоматические, вендинговые, профессиональные.</span></div>
+    <div class="feat"><span class="ic">💬</span><b>Личный чат</b><span>После заявки можно писать напрямую в MAX — отвечу лично.</span></div>
   </div>
 
-  <div class="brands"><b>DeLonghi · Jura · Saeco · Philips · Nivona · Melitta · Krups · Bosch · Siemens · Dr.Coffee · Jofemar · Necta</b></div>
+  <div class="sec-title">Частые вопросы</div>
+  <div class="faq" id="faq">
+    <div class="qa"><button type="button">Сколько стоит диагностика?<span>+</span></button><div class="a">Диагностика — 0 ₽ при выполнении ремонта. Если от ремонта отказываетесь — скажу стоимость на месте до начала работ.</div></div>
+    <div class="qa"><button type="button">Как быстро приедете?<span>+</span></button><div class="a">Работаю ежедневно 9:00–21:00. Чаще всего выезжаю в день обращения или на следующий день в удобное время.</div></div>
+    <div class="qa"><button type="button">С какими машинами работаете?<span>+</span></button><div class="a">Автоматические, рожковые, капсульные, вендинговые и профессиональные: DeLonghi, Jura, Saeco, Philips, Nivona, Melitta, Krups, Bosch, Siemens, Dr.Coffee, Jofemar, Necta и другие.</div></div>
+    <div class="qa"><button type="button">Есть ли гарантия?<span>+</span></button><div class="a">Да, 90 дней на работу и установленные запчасти.</div></div>
+    <div class="qa"><button type="button">Как оплатить?<span>+</span></button><div class="a">Наличными или переводом после выполнения работ. Точную стоимость мастер называет до начала ремонта.</div></div>
+  </div>
+
+  <div class="brands"><b>DeLonghi · Jura · Saeco · Philips · Nivona · Melitta · Krups · Bosch · Siemens · Dr.Coffee · Jofemar · Necta · La Marzocco · Rancilio</b></div>
 
   <div class="foot">
     Кофемастер Pro · Москва · ежедневно 9:00–21:00<br>
@@ -196,78 +354,156 @@
   <a class="s-call" href="tel:+79057073577">📞 Позвонить</a>
   <a class="s-chat" href="https://max.ru/se15144637_1_bot?start=site" target="_blank" rel="noopener">💬 Чат с мастером</a>
 </div>
+<div class="confetti" id="confetti"></div>
 
 <script>
 (function(){
   var API = "https://beautyzon.ru/kofe-lead/submit.php";
-  var state = {problem:"", brand:""};
+  var st = {type:"", brand:"", problem:"", urgency:"В ближайшие дни", when:"Сегодня"};
   var $ = function(id){ return document.getElementById(id); };
+  var cur = 1;
+  var orderNo = Math.floor(1000 + Math.random()*9000);
 
-  function showErr(el, text){ el.textContent = text; el.className = "msg err"; el.style.display = "block"; setTimeout(function(){ el.style.display="none"; }, 4000); }
+  function markChips(container, cls){
+    container.querySelectorAll("." + cls).forEach(function(b){ b.classList.remove("sel"); });
+  }
+  function showErr(el, t){ el.textContent = t; el.className = "msg err"; el.style.display = "block"; setTimeout(function(){ el.style.display = "none"; }, 4200); }
 
-  document.querySelectorAll("#problemChips .chip").forEach(function(b){
+  function go(n){
+    document.querySelectorAll(".screen").forEach(function(s){ s.classList.remove("on"); });
+    $("s" + n).classList.add("on");
+    cur = n;
+    var pct = Math.round(((n - 1) / 5) * 100);
+    $("barFill").style.width = Math.max(pct, 6) + "%";
+    $("stepLabel").textContent = n <= 5 ? "Шаг " + n + " из 5" : "Готово";
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  // Step 1
+  document.querySelectorAll("#typeGrid .type").forEach(function(b){
     b.addEventListener("click", function(){
-      document.querySelectorAll("#problemChips .chip").forEach(function(x){ x.classList.remove("sel"); });
-      b.classList.add("sel"); state.problem = b.dataset.v;
+      document.querySelectorAll("#typeGrid .type").forEach(function(x){ x.classList.remove("sel"); });
+      b.classList.add("sel"); st.type = b.dataset.v;
     });
   });
+  $("n1").addEventListener("click", function(){
+    if (!st.type){ showErr($("e1"), "Выберите тип кофемашины."); return; }
+    go(2);
+  });
+
+  // Step 2
   document.querySelectorAll("#brandChips .chip").forEach(function(b){
     b.addEventListener("click", function(){
       document.querySelectorAll("#brandChips .chip").forEach(function(x){ x.classList.remove("sel"); });
       b.classList.add("sel");
+      st.brand = b.dataset.b;
       var inp = $("machine");
-      if (!inp.value.trim() || state.brand && inp.value.trim().indexOf(state.brand) === 0) inp.value = b.dataset.b;
-      state.brand = b.dataset.b;
+      if (!inp.value.trim()) inp.value = b.dataset.b;
+      else if (st.brand && inp.value.trim() === st.brand) inp.value = b.dataset.b;
     });
   });
-
-  $("nextBtn").addEventListener("click", function(){
-    if (!state.problem) state.problem = "Не указано";
-    $("step1").style.display = "none";
-    $("step2").style.display = "block";
-    $("dot1").classList.add("on"); $("dot2").classList.add("on");
-    $("name").focus();
+  $("n2").addEventListener("click", function(){
+    if (!$("machine").value.trim() && !st.brand) st.brand = "Не указана";
+    go(3);
   });
-  $("backBtn").addEventListener("click", function(){
-    $("step2").style.display = "none";
-    $("step1").style.display = "block";
-    $("dot2").classList.remove("on");
-  });
+  $("b2").addEventListener("click", function(){ go(1); });
 
+  // Step 3
+  document.querySelectorAll("#probList .prob").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll("#probList .prob").forEach(function(x){ x.classList.remove("sel"); });
+      b.classList.add("sel"); st.problem = b.dataset.v;
+    });
+  });
+  document.querySelectorAll("#urgChips .chip").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll("#urgChips .chip").forEach(function(x){ x.classList.remove("sel"); });
+      b.classList.add("sel"); st.urgency = b.dataset.u;
+    });
+  });
+  $("n3").addEventListener("click", function(){
+    if (!st.problem){ showErr($("e3"), "Выберите, что случилось."); return; }
+    go(4);
+  });
+  $("b3").addEventListener("click", function(){ go(2); });
+
+  // Step 4
+  document.querySelectorAll("#whenChips .chip").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll("#whenChips .chip").forEach(function(x){ x.classList.remove("sel"); });
+      b.classList.add("sel"); st.when = b.dataset.w;
+    });
+  });
+  $("n4").addEventListener("click", function(){ go(5); });
+  $("b4").addEventListener("click", function(){ go(3); });
+
+  // Step 5 send
+  $("b5").addEventListener("click", function(){ go(4); });
   $("sendBtn").addEventListener("click", function(){
     var name = $("name").value.trim();
     var phone = $("phone").value.trim();
+    if (name.length < 2){ showErr($("e5"), "Напишите, как к вам обращаться."); return; }
+    if (phone.replace(/\D/g,"").length < 10){ showErr($("e5"), "Проверьте номер телефона — нужно 10 цифр."); return; }
     var machine = $("machine").value.trim();
+    if (!machine) machine = st.brand || "Не указана";
+    var problem = "Тип: " + st.type + ". Марка/модель: " + machine
+      + ". Проблема: " + st.problem + " (" + st.urgency + ")"
+      + ". Когда удобно: " + st.when;
     var address = $("address").value.trim();
-    var comment = $("comment").value.trim();
-    if (name.length < 2){ showErr($("err2"), "Напишите, как к вам обращаться."); return; }
-    if (phone.replace(/\D/g,"").length < 10){ showErr($("err2"), "Проверьте номер телефона — нужно 10 цифр."); return; }
-    var problem = "Тип: " + state.problem;
-    if (machine) problem += ". Машина: " + machine;
     if (address) problem += ". Адрес: " + address;
-    if (comment) problem += ". Комментарий: " + comment;
+    var details = $("details").value.trim();
+    if (details) problem += ". Детали: " + details;
     var btn = $("sendBtn");
     btn.disabled = true; btn.textContent = "Отправляем…";
     fetch(API, {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
       body: JSON.stringify({name:name, phone:phone, machine:machine, problem:problem, page:location.href})
     }).then(function(r){ return r.json(); }).then(function(d){
       if (d && d.ok){
-        $("formCard").querySelector("#step2").style.display = "none";
-        $("formCard").querySelector(".steps").style.display = "none";
-        $("formNote").style.display = "none";
-        $("done").classList.add("show");
-        $("formCard").scrollIntoView({behavior:"smooth", block:"center"});
+        document.querySelectorAll(".screen").forEach(function(s){ s.classList.remove("on"); });
+        $("tracker").style.display = "none";
+        $("done").classList.add("on");
+        $("summary").innerHTML =
+          "<b>Заявка №" + orderNo + "</b><br>"
+          + "Машина: " + (st.brand && machine.indexOf(st.brand) === 0 ? machine : (st.brand ? st.brand + " " + machine : machine)) + "<br>"
+          + "Тип: " + st.type + "<br>"
+          + "Проблема: " + st.problem + " (" + st.urgency + ")<br>"
+          + "Удобно: " + st.when + (address ? "<br>Адрес: " + address : "");
+        window.scrollTo({top:0, behavior:"smooth"});
+        confetti();
+        try { if (navigator.vibrate) navigator.vibrate([30,40,30]); } catch(e){}
       } else {
-        showErr($("err2"), "Не получилось отправить. Позвоните: +7 905 707-35-77.");
+        showErr($("e5"), "Не получилось отправить. Позвоните: +7 905 707-35-77.");
       }
     }).catch(function(){
-      showErr($("err2"), "Нет связи с сервером. Позвоните: +7 905 707-35-77.");
+      showErr($("e5"), "Нет связи с сервером. Позвоните: +7 905 707-35-77.");
     }).finally(function(){
       btn.disabled = false; btn.textContent = "Отправить заявку";
     });
   });
+
+  // FAQ
+  document.querySelectorAll("#faq .qa button").forEach(function(b){
+    b.addEventListener("click", function(){ b.parentElement.classList.toggle("open"); });
+  });
+
+  function confetti(){
+    var wrap = $("confetti");
+    var colors = ["#e3a35f","#f7c68a","#6fd08c","#7fb8ff","#ffffff"];
+    for (var i=0;i<70;i++){
+      var p = document.createElement("i");
+      p.style.left = Math.random()*100 + "vw";
+      p.style.background = colors[Math.floor(Math.random()*colors.length)];
+      p.style.animationDuration = (1.4 + Math.random()*1.4) + "s";
+      p.style.animationDelay = (Math.random()*0.35) + "s";
+      p.style.transform = "rotate(" + Math.random()*360 + "deg)";
+      wrap.appendChild(p);
+      (function(el){ setTimeout(function(){ el.remove(); }, 3200); })(p);
+    }
+  }
+
+  go(1);
 })();
 </script>
 </body>
